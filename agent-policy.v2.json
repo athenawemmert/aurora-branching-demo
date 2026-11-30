@@ -1,0 +1,105 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BranchOnlyFromTheDemoCluster",
+      "Effect": "Allow",
+      "Action": [
+        "rds:CreateBranch",
+        "rds:DescribeBranches",
+        "rds:DeleteBranch"
+      ],
+      "Resource": "arn:aws:rds:REGION:ACCOUNT_ID:cluster:CLUSTER_NAME"
+    },
+    {
+      "Sid": "NewBranchMustCarryMyNameTag",
+      "Effect": "Allow",
+      "Action": [
+        "rds:CreateBranch",
+        "rds:AddTagsToResource"
+      ],
+      "Resource": "arn:aws:rds:REGION:ACCOUNT_ID:branch:CLUSTER_RESOURCE_ID/${*}",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/owner": "${aws:userid}",
+          "aws:RequestTag/purpose": "agent-testing"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": ["owner", "purpose"]
+        }
+      }
+    },
+    {
+      "Sid": "SeeAllBranchesOfTheDemoCluster",
+      "Effect": "Allow",
+      "Action": "rds:DescribeBranches",
+      "Resource": "arn:aws:rds:REGION:ACCOUNT_ID:branch:CLUSTER_RESOURCE_ID/*"
+    },
+    {
+      "Sid": "DeleteOnlyMyOwnBranches",
+      "Effect": "Allow",
+      "Action": "rds:DeleteBranch",
+      "Resource": "arn:aws:rds:REGION:ACCOUNT_ID:branch:CLUSTER_RESOURCE_ID/br-*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/owner": "${aws:userid}"
+        }
+      }
+    },
+    {
+      "Sid": "SignInOnlyToMyOwnBranchesAsAppDev",
+      "Effect": "Allow",
+      "Action": "rds-db:connect",
+      "Resource": [
+        "arn:aws:rds-db:REGION:ACCOUNT_ID:dbuser:CLUSTER_RESOURCE_ID/br-*/app_dev",
+        "arn:aws:rds-db:REGION:ACCOUNT_ID:dbuser:br-*/app_dev"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/owner": "${aws:userid}"
+        }
+      }
+    },
+    {
+      "Sid": "SeeTheClusterButNotChangeIt",
+      "Effect": "Allow",
+      "Action": [
+        "rds:DescribeDBClusters",
+        "rds:DescribeEvents"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NeverSignInAsAdmin",
+      "Effect": "Deny",
+      "Action": "rds-db:connect",
+      "Resource": "arn:aws:rds-db:*:*:dbuser:*/postgres"
+    },
+    {
+      "Sid": "NeverSignInToProduction",
+      "Effect": "Deny",
+      "Action": "rds-db:connect",
+      "Resource": "arn:aws:rds-db:REGION:ACCOUNT_ID:dbuser:CLUSTER_RESOURCE_ID/app_dev"
+    },
+    {
+      "Sid": "NeverRetagAnExistingBranch",
+      "Effect": "Deny",
+      "Action": [
+        "rds:AddTagsToResource",
+        "rds:RemoveTagsFromResource"
+      ],
+      "Resource": "arn:aws:rds:*:*:branch:*/br-*"
+    },
+    {
+      "Sid": "NeverTouchProductionOrGuardrails",
+      "Effect": "Deny",
+      "Action": [
+        "rds:ModifyDBCluster",
+        "rds:DeleteDBCluster",
+        "rds:RebootDBCluster",
+        "rds:ModifyDBClusterParameterGroup"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

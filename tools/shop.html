@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athena's Whiskdom</title>
+<style>
+  :root {
+    --cream: #fff6ea; --card: #fffdf9; --ink: #4a2c22; --muted: #8f7266; --line: #f3e3d3;
+    --berry: #e8578a; --berry-dark: #c43a6e; --choc: #6b3a26; --choc-dark: #4a2417;
+    --vanilla: #fff3d9; --prod: #2f8f5b; --branch: #7b5cff; --mask: #c9b4a6; --warn: #b4441b;
+    --sprinkles: none;  /* filled in by script below */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink);
+    font: 16px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--cream);
+    background-image: var(--sprinkles), radial-gradient(ellipse at top, #fffaf2, var(--cream) 70%);
+    background-size: 260px 260px, 100% 100%;
+    background-attachment: fixed;
+  }
+
+  /* ---------- Header: glossy strawberry icing with drips and sprinkles ---------- */
+  header {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 22px 36px 14px;
+    color: #fff;
+    background-image:
+      var(--sprinkles),
+      linear-gradient(180deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%),
+      linear-gradient(180deg, #ff9ab9 0%, var(--berry) 100%);
+    background-size: 220px 220px, 100% 100%, 100% 100%;
+  }
+  .drip { display: block; width: 100%; height: 56px; margin-top: -1px; position: relative; z-index: 2;
+          filter: drop-shadow(0 4px 3px rgba(90, 20, 40, .22)); }
+  .logo { font: 700 34px/1 Georgia, "Times New Roman", serif; letter-spacing: -.5px;
+          text-shadow: 0 2px 0 var(--berry-dark), 0 4px 10px rgba(80,10,40,.35); }
+  .logo span { font-family: Georgia, "Times New Roman", serif; font-style: italic;
+               font-weight: 800; font-size: 36px; letter-spacing: .5px; color: #fff4c2;
+               text-shadow: 0 2px 0 var(--berry-dark), 0 0 1px var(--berry-dark), 0 4px 10px rgba(80,10,40,.35); }
+  .tagline { font-size: 13px; opacity: .92; margin-top: 4px; text-shadow: 0 1px 2px rgba(80,10,40,.4); }
+  .spacer { flex: 1; }
+
+  .badge { padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 12px; color: #fff;
+           text-transform: uppercase; letter-spacing: .8px; border: 2px solid rgba(255,255,255,.75);
+           box-shadow: 0 2px 0 rgba(0,0,0,.15), inset 0 2px 0 rgba(255,255,255,.35); }
+  .badge.production { background: linear-gradient(180deg, #4cb57b, var(--prod)); }
+  .badge.branch { background: linear-gradient(180deg, #9a82ff, var(--branch)); }
+
+  /* Macaron-style toggle */
+  .seg { display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.25); }
+  .seg button { border: 0; padding: 9px 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700;
+                cursor: pointer; color: var(--berry-dark); background: #ffe3ec;
+                box-shadow: inset 0 -3px 0 rgba(196,58,110,.25), 0 2px 3px rgba(80,10,40,.2); }
+  .seg button[aria-pressed="true"] { background: #fff4c2; color: var(--choc); }
+  .seg button:focus-visible, input:focus-visible { outline: 3px solid #fff4c2; outline-offset: 2px; }
+  label.host { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  input { font: inherit; font-size: 13px; padding: 9px 12px; border: 2px solid rgba(255,255,255,.8);
+          border-radius: 12px; width: 360px; max-width: 60vw; background: rgba(255,255,255,.92); color: var(--ink); }
+
+  /* ---------- Cards: each wears an icing cap that drips over the edge ---------- */
+  main { display: grid; grid-template-columns: 1fr 1.3fr; gap: 28px; padding: 8px 36px 24px; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  section { position: relative; background: var(--card); border-radius: 22px; overflow: hidden;
+            box-shadow: 0 10px 24px rgba(107, 58, 38, .14), 0 2px 0 var(--line); }
+  .cap { height: 30px; position: relative; }
+  .cap.berry {
+    background-image: var(--sprinkles),
+      linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 60%),
+      linear-gradient(180deg, #ff9ab9, var(--berry));
+    background-size: 180px 180px, 100% 100%, 100% 100%;
+  }
+  .cap.choc {
+    background-image: var(--sprinkles),
+      linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 55%),
+      linear-gradient(180deg, #8a5038, var(--choc));
+    background-size: 180px 180px, 100% 100%, 100% 100%;
+  }
+  .card-drip { display: block; width: 100%; height: 42px; margin-top: -1px;
+               filter: drop-shadow(0 3px 2px rgba(80, 30, 20, .2)); }
+  .body { padding: 2px 24px 22px; }
+  h2 { margin: 0 0 4px; font: 700 22px/1.2 Georgia, "Times New Roman", serif; color: var(--choc); }
+  .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+
+  .stats { display: flex; gap: 12px; margin-bottom: 14px; }
+  .stat { flex: 1; border-radius: 16px; padding: 10px 14px; background: var(--vanilla);
+          border: 2px dashed #f2c98e; }
+  .stat b { display: block; font-size: 26px; color: var(--choc); font-variant-numeric: tabular-nums; }
+  .stat small { color: var(--muted); }
+
+  ul.orders { list-style: none; margin: 0; padding: 0; }
+  ul.orders li { display: grid; grid-template-columns: 82px 1fr auto auto; gap: 12px; align-items: center;
+                 padding: 9px 6px; border-top: 1px dashed var(--line); font-size: 15px; }
+  ul.orders li.new { animation: fresh 1.4s ease-out; }
+  @keyframes fresh { from { background: #ffe3ec; } to { background: transparent; } }
+  .oid { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .money { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--choc); }
+  .pts { font-size: 12px; font-weight: 800; color: #fff; padding: 3px 9px; border-radius: 999px;
+         background: linear-gradient(180deg, #9a82ff, var(--branch)); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+  .status { font-size: 12px; color: var(--muted); text-transform: capitalize; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .8px;
+       color: var(--choc); padding: 8px; border-bottom: 2px solid var(--line); background: var(--vanilla); }
+  td { padding: 10px 8px; border-bottom: 1px dashed var(--line); font-variant-numeric: tabular-nums;
+       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+  tbody tr:nth-child(even) td { background: #fffaf3; }
+  td.masked { color: var(--mask); letter-spacing: 1px; }
+  .viewer-note { font-weight: 800; color: var(--berry-dark); }
+
+  .schema { display: flex; gap: 10px; flex-wrap: wrap; padding: 0 36px 32px; }
+  .chip { background: var(--card); border: 2px solid #ffd1df; border-radius: 999px; padding: 6px 14px;
+          font-size: 13px; box-shadow: 0 2px 0 #ffd1df; }
+  .chip code { font-weight: 800; color: var(--berry-dark); }
+  .error { margin: 0 36px 16px; padding: 12px 16px; border-radius: 14px; background: #ffe3ec;
+           color: var(--warn); font-weight: 700; display: none; position: relative; z-index: 3; }
+
+  /* ---------- "Just ordered" carousel ---------- */
+  .showcase { margin: 0 36px 36px; }
+  .wall-head { display: flex; align-items: center; justify-content: space-between; }
+  /* One row only. New tiles enter on the left, the rest slide right, extras fall off the edge. */
+  .wall { list-style: none; margin: 0; padding: 6px 4px 10px; display: flex; flex-wrap: nowrap; gap: 18px;
+          overflow: hidden; }
+  .wall .tile { flex: 0 0 200px; }
+  .tile { background: #fff; border-radius: 18px; overflow: hidden;
+          box-shadow: 0 0 0 2px #f6dccb, 0 8px 16px rgba(107,58,38,.14); }
+  .tile .pic { aspect-ratio: 4 / 3; background: #fff; display: grid; place-items: center; padding: 8px; }
+  .tile img { width: 100%; height: 100%; object-fit: contain; }
+  .tile .txt { padding: 10px 14px 14px; border-top: 2px dashed var(--line); }
+  .tile .name { font: 700 17px/1.2 Georgia, "Times New Roman", serif; color: var(--choc); }
+  .tile .meta { font-size: 13px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .meta b { color: var(--choc); }
+  .tile.drop { animation: drop .7s cubic-bezier(.2, .9, .3, 1.2); }
+  @keyframes drop { from { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.06); } to { opacity: 1; transform: none; } }
+  .pause { margin-left: 10px; border: 2px solid #ffd1df; background: #fff; color: var(--berry-dark);
+           border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .pause:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    ul.orders li.new { animation: none; }
+    .tile.drop { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared drip shapes and icing gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Top stop matches the bottom of the cap/header above it, so there's no seam -->
+    <linearGradient id="berry-icing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8578a"/><stop offset="1" stop-color="#c43a6e"/>
+    </linearGradient>
+    <linearGradient id="choc-icing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b3a26"/><stop offset="1" stop-color="#4a2417"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- One drip tile, 200 wide. Drips of different lengths, rounded tips, with a gloss highlight. -->
+    <symbol id="drip-shape" viewBox="0 0 200 56" preserveAspectRatio="none">
+      <path d="M0,0 H200 V12 C192,12 189,16 189,22 C189,33 185,39 179,39 C173,39 169,33 169,22
+               C169,16 165,13 158,13 C150,13 148,17 148,24 C148,29 145,32 141,32 C137,32 134,29 134,24
+               C134,17 130,14 121,14 C110,14 107,19 107,30 C107,45 101,52 94,52 C87,52 81,45 81,30
+               C81,19 77,14 67,14 C59,14 57,18 57,23 C57,27 54,29 51,29 C48,29 45,27 45,23
+               C45,17 40,13 30,13 C21,13 18,18 18,27 C18,36 14,41 9,41 C4,41 0,37 0,30 Z"/>
+    </symbol>
+    <pattern id="drip-berry" width="200" height="56" patternUnits="userSpaceOnUse">
+      <use href="#drip-shape" width="200" height="56" fill="url(#berry-icing)"/>
+      <path d="M86,22 C86,32 88,40 92,44" stroke="url(#gloss)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M173,20 C173,26 174,31 177,34" stroke="url(#gloss)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M12,24 C12,30 13,34 15,37" stroke="url(#gloss)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </pattern>
+    <!-- Smaller drips for the cards (75% scale) -->
+    <pattern id="drip-berry-sm" href="#drip-berry" patternTransform="scale(.75)"/>
+    <pattern id="drip-choc-sm" href="#drip-choc" patternTransform="scale(.75)"/>
+    <pattern id="drip-choc" width="200" height="56" patternUnits="userSpaceOnUse">
+      <use href="#drip-shape" width="200" height="56" fill="url(#choc-icing)"/>
+      <path d="M86,22 C86,32 88,40 92,44" stroke="url(#gloss)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".6"/>
+      <path d="M173,20 C173,26 174,31 177,34" stroke="url(#gloss)" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header>
+  <div>
+    <div class="logo">Athena's <span>Whiskdom</span></div>
+    <div class="tagline">Fresh bakes, fake customers</div>
+  </div>
+  <span id="target" class="badge production">Production</span>
+  <div class="spacer"></div>
+  <div class="seg" role="group" aria-label="View data as">
+    <button type="button" data-as="postgres" aria-pressed="false">Admin</button>
+    <button type="button" data-as="app_dev" aria-pressed="true">app_dev</button>
+  </div>
+  <label class="host">Database
+    <input id="host" placeholder="production (leave empty) or a branch endpoint" spellcheck="false" autocomplete="off">
+  </label>
+</header>
+<svg class="drip" aria-hidden="true" focusable="false"><rect width="100%" height="56" fill="url(#drip-berry)"/></svg>
+
+<p id="error" class="error" role="alert"></p>
+
+<main>
+  <section aria-labelledby="orders-h">
+    <div class="cap berry"></div>
+    <svg class="card-drip" aria-hidden="true" focusable="false"><rect width="100%" height="42" fill="url(#drip-berry-sm)"/></svg>
+    <div class="body">
+      <h2 id="orders-h">Fresh orders</h2>
+      <p class="sub">Straight from the oven. Updates every second.</p>
+      <div class="stats">
+        <div class="stat"><b id="last-minute">–</b><small>orders in the last minute</small></div>
+        <div class="stat"><b id="total">–</b><small>orders total</small></div>
+      </div>
+      <ul id="orders" class="orders" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="cust-h">
+    <div class="cap choc"></div>
+    <svg class="card-drip" aria-hidden="true" focusable="false"><rect width="100%" height="42" fill="url(#drip-choc-sm)"/></svg>
+    <div class="body">
+      <h2 id="cust-h">Our regulars</h2>
+      <p class="sub">Viewing as <span id="viewer" class="viewer-note">app_dev</span></p>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Card</th></tr></thead>
+        <tbody id="customers"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<section class="showcase" aria-labelledby="show-h" aria-roledescription="carousel">
+  <div class="cap berry"></div>
+  <svg class="card-drip" aria-hidden="true" focusable="false"><rect width="100%" height="42" fill="url(#drip-berry-sm)"/></svg>
+  <div class="body">
+    <div class="wall-head">
+      <h2 id="show-h">Just out of the oven</h2>
+      <button type="button" class="pause" id="pause" aria-pressed="false">Pause</button>
+    </div>
+    <p class="sub">Every new order pops in on the left and pushes the rest along.</p>
+    <ol id="wall" class="wall" aria-label="Newest orders with photos"></ol>
+  </div>
+</section>
+
+<div class="schema" aria-label="orders table schema">
+  <span class="chip">Money column: <code id="total-col">order_total</code></span>
+  <span class="chip">Loyalty points: <code id="points-col">not yet</code></span>
+  <span class="chip">Endpoint: <code id="endpoint">production</code></span>
+</div>
+
+<script>
+  // ---------- Sprinkles: a seeded SVG tile, so they land in the same spots every load ----------
+  (function makeSprinkles() {
+    let seed = 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const colors = ["#ff5c93", "#ffd23f", "#4cc9f0", "#7bd389", "#b38cff", "#ffffff", "#ff9f43", "#ff7eb6"];
+    const size = 260, parts = [];
+    for (let i = 0; i < 34; i++) {
+      const x = (rand() * size).toFixed(1), y = (rand() * size).toFixed(1);
+      const a = Math.floor(rand() * 180), c = colors[i % colors.length];
+      const len = 14 + Math.floor(rand() * 8);
+      // body, soft shadow underneath, then a gloss stripe on top: reads as a real jimmy sprinkle
+      parts.push(
+        `<g transform="translate(${x} ${y}) rotate(${a})">` +
+        `<rect x="${-len / 2}" y="-1.6" width="${len}" height="5.2" rx="2.6" fill="#000" opacity=".12"/>` +
+        `<rect x="${-len / 2}" y="-2.6" width="${len}" height="5.2" rx="2.6" fill="${c}"/>` +
+        `<rect x="${-len / 2 + 2}" y="-1.9" width="${len - 4}" height="1.4" rx=".7" fill="#fff" opacity=".55"/>` +
+        `</g>`
+      );
+    }
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">${parts.join("")}</svg>`;
+    document.documentElement.style.setProperty("--sprinkles", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  })();
+
+  // ---------- Data ----------
+  const state = { as: "app_dev", host: "", seen: new Set() };
+  const $ = (id) => document.getElementById(id);
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+  document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
+    state.as = b.dataset.as;
+    document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    refresh();
+  }));
+  $("host").addEventListener("change", (e) => { state.host = e.target.value.trim(); state.seen.clear(); refresh(); });
+
+  function cell(text, masked) {
+    const td = document.createElement("td");
+    td.textContent = text;            // textContent only, never innerHTML with data
+    td.title = text;
+    if (masked) td.className = "masked";
+    return td;
+  }
+
+  function render(d) {
+    const t = $("target");
+    t.textContent = d.target === "branch" ? "Branch" : "Production";
+    t.className = "badge " + d.target;
+    $("viewer").textContent = d.viewer === "postgres" ? "Admin (postgres)" : "app_dev";
+    $("last-minute").textContent = d.stats.last_minute.toLocaleString();
+    $("total").textContent = d.stats.orders.toLocaleString();
+    $("total-col").textContent = d.schema.total_column;
+    $("points-col").textContent = d.schema.has_loyalty_points ? "loyalty_points" : "not yet";
+    $("endpoint").textContent = d.target === "branch" ? d.host.split(".")[0] + ".branch…" : "production";
+
+    const ul = $("orders");
+    ul.replaceChildren(...d.orders.map((o) => {
+      const li = document.createElement("li");
+      if (state.seen.size && !state.seen.has(o.id)) li.className = "new";
+      const id = document.createElement("span"); id.className = "oid"; id.textContent = "#" + o.id;
+      const who = document.createElement("span"); who.textContent = "Customer " + o.customer;
+      const st = document.createElement("span"); st.className = "status"; st.textContent = o.status;
+      const right = document.createElement("span");
+      const m = document.createElement("span"); m.className = "money"; m.textContent = money.format(o.total);
+      right.append(m);
+      if (o.points !== null) {
+        const p = document.createElement("span"); p.className = "pts"; p.textContent = o.points + " pts";
+        right.append(" ", p);
+      }
+      li.append(id, who, st, right);
+      return li;
+    }));
+    d.orders.forEach((o) => state.seen.add(o.id));
+
+    const masked = (v) => v.includes("*");
+    $("customers").replaceChildren(...d.customers.map((c) => {
+      const tr = document.createElement("tr");
+      tr.append(cell(String(c.id)), cell(c.name, masked(c.name)), cell(c.email, masked(c.email)),
+                cell(c.phone, masked(c.phone)), cell(c.card, masked(c.card)));
+      return tr;
+    }));
+  }
+
+  async function refresh() {
+    const params = new URLSearchParams({ as: state.as });
+    if (state.host) params.set("host", state.host);
+    try {
+      const r = await fetch("/api/state?" + params);
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || r.statusText);
+      $("error").style.display = "none";
+      render(d);
+    } catch (e) {
+      $("error").textContent = "Can't reach the database: " + e.message;
+      $("error").style.display = "block";
+    }
+  }
+
+  // ---------- Bake drawings (used until a real photo is dropped in photos/) ----------
+  function seeded(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  const plate = `
+    <ellipse cx="200" cy="236" rx="168" ry="40" fill="#000" opacity=".10"/>
+    <ellipse cx="200" cy="226" rx="164" ry="42" fill="#fff"/>
+    <ellipse cx="200" cy="222" rx="132" ry="31" fill="#f3ece4"/>`;
+  const svg = (defs, body) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs>${defs}
+      <radialGradient id="bg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#f1dcc4"/></radialGradient>
+      </defs><rect width="400" height="300" fill="url(#bg)"/>${plate}${body}</svg>`;
+
+  function loaf(top, mid, dark, extras) {
+    return svg(
+      `<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+       <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${mid}"/></linearGradient>`,
+      `<rect x="92" y="128" width="216" height="92" rx="20" fill="url(#lf)"/>
+       <path d="M92 150 Q96 96 200 92 Q304 96 308 150 Z" fill="url(#cr)"/>
+       <path d="M128 122 Q200 98 272 122" stroke="${dark}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>
+       <path d="M140 114 Q200 100 258 112" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".25"/>
+       <g transform="translate(300 150) rotate(12)">
+         <rect x="-6" y="0" width="44" height="76" rx="8" fill="${dark}"/>
+         <rect x="-2" y="6" width="36" height="66" rx="6" fill="${extras.crumb}"/>
+       </g>${extras.top}`);
+  }
+
+  function cookies(base, edge, decorate, seed) {
+    const r = seeded(seed); let out = "";
+    for (const [cx, cy, rad] of [[148, 186, 62], [258, 190, 58], [204, 140, 60]]) {
+      out += `<circle cx="${cx}" cy="${cy + 6}" r="${rad}" fill="#000" opacity=".10"/>
+              <circle cx="${cx}" cy="${cy}" r="${rad}" fill="url(#ck)"/>
+              <circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="${edge}" stroke-width="4" opacity=".6"/>`;
+      out += decorate(cx, cy, rad, r);
+    }
+    return svg(`<radialGradient id="ck" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="${base[0]}"/><stop offset="1" stop-color="${base[1]}"/></radialGradient>`, out);
+  }
+
+  const DRAW = {
+    "banana-bread": () => loaf("#9a5a28", "#b8733a", "#6e3a17", {
+      crumb: "#e9c78f",
+      top: `<g fill="#f6e3a1" stroke="#d6b45e" stroke-width="3">
+              <ellipse cx="160" cy="112" rx="20" ry="9"/><ellipse cx="205" cy="104" rx="20" ry="9"/><ellipse cx="250" cy="112" rx="20" ry="9"/></g>
+            <g fill="#c99a3e"><circle cx="160" cy="112" r="3"/><circle cx="205" cy="104" r="3"/><circle cx="250" cy="112" r="3"/></g>`,
+    }),
+    "pumpkin-bread": () => loaf("#b0581d", "#c66c2a", "#7c3610", {
+      crumb: "#e79a52",
+      top: `<g fill="#9ab463" stroke="#6f8a3e" stroke-width="2">${[[150,118,-20],[175,106,15],[205,100,-5],[232,104,25],[258,114,-15],[190,114,40],[222,116,-35]]
+              .map(([x, y, a]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="4.5" transform="rotate(${a} ${x} ${y})"/>`).join("")}</g>`,
+    }),
+    "chocolate-chip-cookies": () => cookies(["#f0c27a", "#c9893c"], "#a8692c", (cx, cy, rad, r) => {
+      let s = ""; for (let i = 0; i < 9; i++) {
+        const a = r() * 6.28, d = r() * rad * .75, x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d;
+        s += `<path d="M${x - 7} ${y + 4} Q${x} ${y - 9} ${x + 7} ${y + 4} Z" fill="#3e1f12"/><circle cx="${x - 2}" cy="${y - 1}" r="1.6" fill="#fff" opacity=".35"/>`;
+      } return s;
+    }, 11),
+    "snickerdoodles": () => cookies(["#f6dcb0", "#dcae73"], "#c48f55", (cx, cy, rad, r) => {
+      let s = ""; for (let i = 0; i < 4; i++) {
+        const a = r() * 6.28, x1 = cx + Math.cos(a) * rad * .2, y1 = cy + Math.sin(a) * rad * .2;
+        const x2 = cx + Math.cos(a + .4) * rad * .8, y2 = cy + Math.sin(a + .4) * rad * .8;
+        s += `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#fff3df" stroke-width="3" stroke-linecap="round"/>`;
+      }
+      for (let i = 0; i < 40; i++) {
+        const a = r() * 6.28, d = r() * rad * .9;
+        s += `<circle cx="${cx + Math.cos(a) * d}" cy="${cy + Math.sin(a) * d}" r="${1 + r() * 1.4}" fill="#9b5a2a" opacity=".75"/>`;
+      } return s;
+    }, 23),
+    "blueberry-muffins": () => {
+      const r = seeded(5); let out = "";
+      for (const [cx, sc] of [[140, .85], [262, .85], [200, 1]]) {
+        out += `<g transform="translate(${cx} ${sc === 1 ? 228 : 214}) scale(${sc})">
+          <path d="M-52 0 L-64 -78 L64 -78 L52 0 Z" fill="url(#liner)"/>
+          ${[-48, -32, -16, 0, 16, 32, 48].map((x) => `<path d="M${x * .9} 0 L${x * 1.1} -78" stroke="#e48aa8" stroke-width="3"/>`).join("")}
+          <path d="M-74 -74 Q-80 -150 0 -154 Q80 -150 74 -74 Q0 -60 -74 -74 Z" fill="url(#mt)"/>
+          <path d="M-46 -132 Q0 -150 40 -136" stroke="#fff" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/>`;
+        for (let i = 0; i < 9; i++) {
+          const x = -55 + r() * 110, y = -140 + r() * 60;
+          out += `<circle cx="${x}" cy="${y}" r="8" fill="#3b4aa0"/><circle cx="${x - 2.5}" cy="${y - 2.5}" r="2.4" fill="#fff" opacity=".45"/>`;
+        }
+        out += `</g>`;
+      }
+      return svg(`<linearGradient id="liner" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6a9c1"/><stop offset=".5" stop-color="#ffd1df"/><stop offset="1" stop-color="#f29ab6"/></linearGradient>
+                  <radialGradient id="mt" cx=".45" cy=".3" r=".8"><stop offset="0" stop-color="#f1c67f"/><stop offset="1" stop-color="#bf8238"/></radialGradient>`, out);
+    },
+    "brookies": () => {
+      const r = seeded(9); let out = "";
+      for (const [x, y, a] of [[104, 120, -8], [214, 128, 6]]) {
+        out += `<g transform="rotate(${a} ${x + 45} ${y + 45})">
+          <rect x="${x}" y="${y + 6}" width="92" height="92" rx="10" fill="#000" opacity=".12"/>
+          <rect x="${x}" y="${y}" width="92" height="92" rx="10" fill="#d9a35a"/>
+          <path d="M${x} ${y + 10} Q${x} ${y} ${x + 10} ${y} H${x + 82} Q${x + 92} ${y} ${x + 92} ${y + 10} V${y + 44}
+                   Q${x + 70} ${y + 54} ${x + 46} ${y + 44} Q${x + 22} ${y + 34} ${x} ${y + 46} Z" fill="url(#bw)"/>
+          <path d="M${x + 12} ${y + 14} H${x + 70}" stroke="#fff" stroke-width="3" opacity=".18" stroke-linecap="round"/>`;
+        for (let i = 0; i < 6; i++) out += `<rect x="${x + 10 + r() * 66}" y="${y + 56 + r() * 26}" width="9" height="7" rx="2" fill="#3e1f12"/>`;
+        out += `</g>`;
+      }
+      return svg(`<linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2c19"/><stop offset="1" stop-color="#3a1a0e"/></linearGradient>`, out);
+    },
+    "churros": () => {
+      const r = seeded(3); let out = `<ellipse cx="300" cy="186" rx="44" ry="14" fill="#5a2c19"/>
+        <path d="M256 186 Q258 226 300 228 Q342 226 344 186" fill="#fff"/><ellipse cx="300" cy="186" rx="40" ry="11" fill="#4a2417"/>
+        <ellipse cx="288" cy="183" rx="12" ry="3" fill="#fff" opacity=".2"/>`;
+      for (const [y, a] of [[150, -14], [176, -6], [200, 2]]) {
+        out += `<g transform="rotate(${a} 170 ${y})"><rect x="60" y="${y - 13}" width="220" height="26" rx="13" fill="url(#ch)"/>`;
+        for (let i = 0; i < 4; i++) out += `<path d="M66 ${y - 9 + i * 6} H274" stroke="#8a5222" stroke-width="2" opacity=".55"/>`;
+        for (let i = 0; i < 30; i++) out += `<circle cx="${66 + r() * 208}" cy="${y - 11 + r() * 22}" r="${.8 + r()}" fill="#fff" opacity=".9"/>`;
+        out += `</g>`;
+      }
+      return svg(`<linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7aa58"/><stop offset="1" stop-color="#a5662a"/></linearGradient>`, out);
+    },
+    "mexican-wedding-cakes": () => {
+      const r = seeded(17); let out = "";
+      const balls = [[120, 200], [170, 206], [220, 206], [270, 202], [145, 168], [195, 172], [245, 170], [170, 138], [220, 140], [195, 110]];
+      for (const [x, y] of balls) {
+        out += `<circle cx="${x}" cy="${y + 5}" r="27" fill="#000" opacity=".08"/><circle cx="${x}" cy="${y}" r="27" fill="url(#mw)"/>`;
+        for (let i = 0; i < 10; i++) out += `<circle cx="${x - 18 + r() * 36}" cy="${y - 18 + r() * 36}" r="${.8 + r() * 1.2}" fill="#fff"/>`;
+      }
+      for (let i = 0; i < 60; i++) out += `<circle cx="${80 + r() * 240}" cy="${210 + r() * 28}" r="${.8 + r()}" fill="#fff" opacity=".9"/>`;
+      return svg(`<radialGradient id="mw" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f3ebe0"/><stop offset="1" stop-color="#d9c8b3"/></radialGradient>`, out);
+    },
+  };
+
+  const BAKES = [
+    ["banana-bread", "Banana bread"], ["pumpkin-bread", "Pumpkin bread"],
+    ["chocolate-chip-cookies", "Chocolate chip cookies"], ["snickerdoodles", "Snickerdoodles"],
+    ["blueberry-muffins", "Blueberry muffins"], ["brookies", "Brookies"],
+    ["churros", "Churros"], ["mexican-wedding-cakes", "Mexican wedding cakes"],
+  ];
+  // A real photo in photos/<slug>.jpg wins; otherwise use the drawing.
+  const picture = {};
+  for (const [slug] of BAKES) {
+    picture[slug] = "data:image/svg+xml," + encodeURIComponent(DRAW[slug]());
+    const probe = new Image();
+    probe.onload = () => { picture[slug] = probe.src; };
+    probe.src = "/photos/" + slug;
+  }
+
+  // ---------- Photo wall: new orders drop in at the top, the rest glide down ----------
+  const WALL_SIZE = 12;
+  const wall = $("wall");
+  const tiles = new Map();          // order id -> <li>
+  let paused = false;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function makeTile(o) {
+    const [slug, name] = BAKES[o.id % BAKES.length];
+    const li = document.createElement("li");
+    li.className = "tile";
+    const pic = document.createElement("div"); pic.className = "pic";
+    const img = document.createElement("img"); img.src = picture[slug]; img.alt = name; img.loading = "lazy";
+    pic.append(img);
+    const txt = document.createElement("div"); txt.className = "txt";
+    const n = document.createElement("div"); n.className = "name"; n.textContent = name;
+    const m = document.createElement("div"); m.className = "meta";
+    m.append("#" + o.id + " · Customer " + o.customer + " · ",
+             Object.assign(document.createElement("b"), { textContent: money.format(o.total) }));
+    txt.append(n, m);
+    li.append(pic, txt);
+    return li;
+  }
+
+  function updateWall(orders) {
+    const latest = orders.slice(0, WALL_SIZE);
+    // FLIP: remember where each tile was before we reorder
+    const before = new Map([...tiles].map(([id, el]) => [id, el.getBoundingClientRect()]));
+    const keep = new Set(latest.map((o) => o.id));
+    for (const [id, el] of tiles) if (!keep.has(id)) { el.remove(); tiles.delete(id); }
+    const fresh = [];
+    const els = latest.map((o) => {
+      if (!tiles.has(o.id)) { const t = makeTile(o); tiles.set(o.id, t); fresh.push(t); }
+      return tiles.get(o.id);
+    });
+    wall.replaceChildren(...els);
+    if (calm.matches || !before.size) return;
+    for (const t of fresh) t.classList.add("drop");
+    // ...then slide each old tile from its old spot to its new one
+    for (const [id, el] of tiles) {
+      const was = before.get(id);
+      if (!was) continue;
+      const now = el.getBoundingClientRect();
+      const dx = was.left - now.left, dy = was.top - now.top;
+      if (!dx && !dy) continue;
+      el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }],
+                 { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
+  }
+
+  $("pause").addEventListener("click", (e) => {
+    paused = !paused;
+    e.target.textContent = paused ? "Play" : "Pause";
+    e.target.setAttribute("aria-pressed", paused);
+  });
+
+  const renderData = render;
+  render = (d) => {
+    renderData(d);
+    if (!paused) updateWall(d.orders);
+  };
+
+  refresh();
+  setInterval(refresh, 1000);
+</script>
+</body>
+</html>
