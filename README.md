@@ -72,6 +72,10 @@ Open a branch to see its details, its endpoint on the Connection tab and its own
 
 ![A branch's details page with its expiry warning, capacity range and Monitoring tab](images/console-branch-details.png)
 
+The Connection tab has the branch's own endpoint, with IAM sign-in turned on.
+
+![A branch's Connection tab with its endpoint, port and IAM authentication](images/console-branch-connection.png)
+
 ## Files
 
 | File | What it is |
