@@ -64,8 +64,13 @@ Agent B uses `migration-safe.sql`, and agent C uses `migration-index.sql`.
 ![Three agents, three branches, one shop](images/three-agents.png)
 
 You can watch the branches in the RDS console, on your cluster's **Branches - Preview** tab.
+Each agent's branch shows up with its time to live counting down.
 
-![The Branches - Preview tab on the branching-demo cluster](images/console-branches-tab.png)
+![The Branches - Preview tab with the three agent branches](images/console-three-branches.png)
+
+Open a branch to see its details, its endpoint on the Connection tab and its own CloudWatch metrics.
+
+![A branch's details page with its expiry warning, capacity range and Monitoring tab](images/console-branch-details.png)
 
 ## Files
 
