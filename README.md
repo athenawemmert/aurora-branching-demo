@@ -4,6 +4,8 @@ Three AI agents each get their own branch of a bake shop's production database. 
 loyalty points change on real (masked) data. Tag-based IAM keeps each agent on its own branch,
 and an order bot keeps taking orders on production the whole time.
 
+![Production cluster with three tagged agent branches and four IAM guardrails](images/how-it-fits.png)
+
 Everything here is fake data. Nothing is hard-coded to an account: the scripts read your
 Region and cluster name from the environment.
 
@@ -45,6 +47,10 @@ uv run tools/shop.py        # the storefront, at http://127.0.0.1:8088
 uv run tools/demo.py bot    # live orders on production; watch fail=0
 ```
 
+![The Athena's Whiskdom storefront, viewed as the admin, with fake customers and live orders](images/shop-admin.png)
+
+Switch the shop to `app_dev` to see the same customers with masking on.
+
 Then open the folder in Kiro. The steering file in `.kiro/steering/branch-first.md` loads on its
 own. Open three chat sessions and give each one a prompt, for example:
 
@@ -54,6 +60,12 @@ own. Open three chat sessions and give each one a prompt, for example:
 > and tell me what happened. Don't delete your branch until I say go.
 
 Agent B uses `migration-safe.sql`, and agent C uses `migration-index.sql`.
+
+![Three agents, three branches, one shop](images/three-agents.png)
+
+You can watch the branches in the RDS console, on your cluster's **Branches - Preview** tab.
+
+![The Branches - Preview tab on the branching-demo cluster](images/console-branches-tab.png)
 
 ## Files
 
